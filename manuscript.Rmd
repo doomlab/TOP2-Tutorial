@@ -122,12 +122,13 @@ Both tutorials use the same dataset and research question, allowing direct compa
 ### Tutorial: *R* (`synthpop`)
 
 #### Example Data
+#ERINNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN Take out marton packages instead pull 
 
 ```{r data-prep, message=FALSE, warning=FALSE, echo = TRUE}
 # The data package is available on GitHub; install it once with:
 #install.packages("remotes")
 #remotes::install_github("IndrajeetPatil/broomExtra")
-#remotes::install_github("marton-balazs-kovacs/trolleyMultilabReplication")
+#install_github("marton-balazs-kovacs/trolleyMultilabReplication")
 library(trolleyMultilabReplication)
 library(synthpop)
 
