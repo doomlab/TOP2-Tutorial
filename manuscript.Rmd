@@ -31,6 +31,8 @@ affiliation:
 authornote: |
   Correspondence concerning this article should be addressed to Erin M. Buchanan, 326 Market St., Harrisburg, PA 17101. Email: ebuchanan@harrisburgu.edu.
 
+  Erin M. Buchanan, https://orcid.org/0000-0002-9689-4189; Savannah C. Lewis, https://orcid.org/0000-0002-9948-1195.
+
 abstract: |
   Journals increasingly require authors to share the data, code, and materials underlying published findings. The Transparency and Openness Promotion (TOP) Guidelines have provided a shared framework for formalizing these expectations since 2015, and a 2025 revision separates disclosure requirements and verification requirements and how each applies to methodological research. Both requirements pose a practical problem for authors who cannot share raw data due to consent restrictions, institutional review board limits, or third-party data use agreements. We describe the changes introduced in TOP 2025, outline how editorial policies can align with the revised guidelines, and provide a tutorial demonstrating synthetic data generation as a practical route to compliance when original data cannot be shared. We walk through an analysis using both the `synthpop` package in *R* and the `jaspSyntheticData` module in JASP, giving researchers a code-based and a point-and-click path to the same outcome. Analyses conducted on the synthetic datasets reproduced the pattern and magnitude of effects from the original data across both tools. Synthetic data generation offers authors a way to satisfy data-sharing expectations while protecting participant confidentiality, and pairing this tutorial with the TOP 2025 overview gives authors and reviewers a concrete reference for applying the updated standards.
 

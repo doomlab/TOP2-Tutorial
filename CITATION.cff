@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+title: "From TOP 2015 to TOP 2025: Updated Transparency Standards and a Tutorial for Creating Synthetic Data"
+abstract: "Manuscript source, data, and supplemental files for a paper describing the 2025 revision of the Transparency and Openness Promotion (TOP) Guidelines, with a tutorial on creating synthetic data using synthpop in R and the jaspSyntheticData module in JASP."
+type: software
+version: "1.0.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/doomlab/TOP2-Tutorial"
+authors:
+  - family-names: "Buchanan"
+    given-names: "Erin M."
+    affiliation: "Harrisburg University of Science and Technology"
+    orcid: "https://orcid.org/0000-0002-9689-4189"
+  - family-names: "Lewis"
+    given-names: "Savannah C."
+    affiliation: "University of Alabama"
+    orcid: "https://orcid.org/0000-0002-9948-1195"
+keywords:
+  - "transparency and openness"
+  - "synthetic data"
+  - "reproducibility"
+  - "TOP Guidelines"
+  - "data sharing"
+  - "open science"

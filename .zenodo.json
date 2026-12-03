@@ -1,0 +1,40 @@
+{
+  "title": "From TOP 2015 to TOP 2025: Updated Transparency Standards and a Tutorial for Creating Synthetic Data",
+  "description": "Manuscript source, data, and supplemental files for a paper describing the 2025 revision of the Transparency and Openness Promotion (TOP) Guidelines, with a tutorial on creating synthetic data using synthpop in R and the jaspSyntheticData module in JASP.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Buchanan, Erin M.",
+      "affiliation": "Harrisburg University of Science and Technology",
+      "orcid": "0000-0002-9689-4189"
+    },
+    {
+      "name": "Lewis, Savannah C.",
+      "affiliation": "University of Alabama",
+      "orcid": "0000-0002-9948-1195"
+    }
+  ],
+  "keywords": [
+    "transparency and openness",
+    "synthetic data",
+    "reproducibility",
+    "TOP Guidelines",
+    "data sharing",
+    "open science"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23078460",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/bencebago/PSA-006-Trolley-problem",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}
