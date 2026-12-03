@@ -5,6 +5,7 @@ abstract: "Manuscript source, data, and supplemental files for a paper describin
 type: software
 version: "1.0.0"
 license: CC-BY-4.0
+doi: 10.5281/zenodo.24803318
 repository-code: "https://github.com/doomlab/TOP2-Tutorial"
 authors:
   - family-names: "Buchanan"

@@ -1,5 +1,7 @@
 # From TOP 2015 to TOP 2025: Updated Transparency Standards and a Tutorial for Creating Synthetic Data
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24803318.svg)](https://doi.org/10.5281/zenodo.24803318)
+
 [Erin M. Buchanan](https://orcid.org/0000-0002-9689-4189) (Harrisburg University of Science and Technology) and [Savannah C. Lewis](https://orcid.org/0000-0002-9948-1195) (University of Alabama)
 
 ORCID: Buchanan, <https://orcid.org/0000-0002-9689-4189>; Lewis, <https://orcid.org/0000-0002-9948-1195>
