@@ -13,6 +13,11 @@
 \begin{figure*}[hbt]
 \ifnextchar[{\eatarg}{}
 
+\includegraphics[width=1\linewidth]{figures/jasp_01a_toggle} \caption{JASP module menu showing installed modules, which can be toggled on and off.}\label{fig:fig-jasp-module-list}
+\end{figure*}
+\begin{figure*}[hbt]
+\ifnextchar[{\eatarg}{}
+
 \includegraphics[width=1\linewidth]{figures/jasp_02_data} \caption{The trolley analytic dataset loaded in JASP's spreadsheet view. Continuous variables (trolley\_1\_rate, util\_score, Age) are marked as scale; Region and Gender are marked as nominal. Variable types can be adjusted using the icons in the column headers.}\label{fig:fig-jasp-data}
 \end{figure*}
 \begin{figure*}[hbt]

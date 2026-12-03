@@ -38,6 +38,10 @@ abstract: |
 
 keywords          : "transparency and openness, synthetic data, reproducibility, TOP Guidelines, data sharing, open science"
 
+header-includes:
+  - \usepackage{etoolbox}
+  - \AtBeginEnvironment{lltable}{\renewcommand{\baselinestretch}{1}\selectfont}
+
 bibliography      : ["references.bib", "r-references.bib"]
 
 floatsintext      : no
@@ -78,7 +82,13 @@ Following their introduction in 2015, the TOP Guidelines were adopted by journal
 Although the original development of the TOP Guidelines was multidisciplinary, the contributing authors were drawn primarily from the social and behavioral sciences [@nosek2015]. The guidelines were, as a result, initially adopted most readily within research environments sharing relatively similar methodological assumptions and infrastructure, before expanding across disciplines with substantially different research designs, data structures, and conventions for documentation and dissemination [@grant]. This adoption demonstrated broad support for formalizing transparency standards at the journal level. Over time, adoption expanded to disciplines with substantially different research designs, data structures, and standards for documentation and dissemination [@grant]. This broader application highlighted ambiguities in how transparency standards should be interpreted and operationalized across contexts.
 
 ```{r top-2015-table, echo=FALSE, results='asis'}
-apa_table(top_2015, caption = "TOP 2015 transparency standards")
+apa_table(top_2015, caption = "TOP 2015 transparency standards",
+  align = c(">{\\raggedright\\arraybackslash}p{1.3in}",
+            ">{\\raggedright\\arraybackslash}p{1.5in}",
+            ">{\\raggedright\\arraybackslash}p{1.7in}",
+            ">{\\raggedright\\arraybackslash}p{1.7in}",
+            ">{\\raggedright\\arraybackslash}p{1.7in}"),
+  landscape = TRUE, font_size = "footnotesize")
 ```
 
 ### Problems and Barriers of the 2015 TOP Guidelines
@@ -94,11 +104,20 @@ The 2025 revision introduces structural changes intended to clarify the relation
 This restructuring also reflects changes in research infrastructure and editorial workflows, and a direct comparison of the guidelines can be found in Table \@ref(tab:top-comparison-table). The increasing availability of trusted repositories, shareable computational environments, and standardized documentation practices has expanded the feasibility of sharing and evaluating research components. The revised structure aligns transparency standards with these developments while maintaining flexibility across research domains. More broadly, the revision reflects an evolution in how transparency standards are conceptualized and implemented. Rather than representing a departure from the original guidelines, TOP 2025 refines and extends it in response to experience gained through widespread adoption and application [@grant].
 
 ```{r top-2025-table, echo=FALSE, results='asis'}
-apa_table(top_2025, caption = "Research Practices")
+apa_table(top_2025, caption = "Research Practices",
+  align = c(">{\\raggedright\\arraybackslash}p{1.4in}",
+            ">{\\raggedright\\arraybackslash}p{2.0in}",
+            ">{\\raggedright\\arraybackslash}p{2.0in}",
+            ">{\\raggedright\\arraybackslash}p{2.4in}"),
+  landscape = TRUE, font_size = "footnotesize")
 ```
 
 ```{r top-comparison-table, echo=FALSE, results='asis'}
-apa_table(top_comparison, caption = "Comparison of TOP Guidelines (2015 vs. 2025)")
+apa_table(top_comparison, caption = "Comparison of TOP Guidelines (2015 vs. 2025)",
+  align = c(">{\\raggedright\\arraybackslash}p{1.5in}",
+            ">{\\raggedright\\arraybackslash}p{3.1in}",
+            ">{\\raggedright\\arraybackslash}p{3.5in}"),
+  landscape = TRUE, font_size = "footnotesize")
 ```
 
 ## Mapping Editorial Policy onto TOP 2025
@@ -122,17 +141,11 @@ Both tutorials use the same dataset and research question, allowing direct compa
 ### Tutorial: *R* (`synthpop`)
 
 #### Example Data
-#ERINNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN Take out marton packages instead pull 
 
 ```{r data-prep, message=FALSE, warning=FALSE, echo = TRUE}
-# The data package is available on GitHub; install it once with:
-#install.packages("remotes")
-#remotes::install_github("IndrajeetPatil/broomExtra")
-#install_github("marton-balazs-kovacs/trolleyMultilabReplication")
-library(trolleyMultilabReplication)
 library(synthpop)
 
-data(trolley)
+trolley <- read.csv("data/psa006_trolley.csv")
 
 # Compute Oxford Utilitarianism composite
 util_cols <- paste0("oxford_utilitarian_", 1:9)
@@ -147,7 +160,7 @@ df <- df[complete.cases(df), ]
 
 We used `r cite_r("r-references.bib")` for all analyses in this tutorial.
 
-To illustrate the workflow, we use data from the Psychological Science Accelerator's Trolley Problem Multilab Replication [@PSA006; @moshontz2018], available at <https://github.com/bencebago/PSA-006-Trolley-problem>. The dataset contains responses from `r nrow(trolley)` participants across the globe who completed a set of moral dilemma scenarios based on the original trolley problem [@thomson1976], along with measures of moral attitudes. For this tutorial, we analyze the following research question: Do utilitarian attitudes predict how morally acceptable people find the trolley dilemma, and does this relationship vary by world region?
+To illustrate the workflow, we use data from the Psychological Science Accelerator's Trolley Problem Multilab Replication [@PSA006; @moshontz2018], available at <https://github.com/bencebago/PSA-006-Trolley-problem> (`data/psa006_trolley.csv`). The dataset contains responses from `r nrow(trolley)` participants across the globe who completed a set of moral dilemma scenarios based on the original trolley problem [@thomson1976], along with measures of moral attitudes. For this tutorial, we analyze the following research question: Do utilitarian attitudes predict how morally acceptable people find the trolley dilemma, and does this relationship vary by world region?
 
 We focus on five variables:
 
@@ -219,22 +232,37 @@ summary(m_syn)
 coef_orig <- coef(summary(m_orig))
 coef_syn  <- coef(summary(m_syn))
 
+# Readable labels for the model terms (used in both comparison tables)
+term_labels <- c(
+  "(Intercept)"               = "Intercept",
+  "util_score"                = "Utilitarian attitudes",
+  "RegionSouthern"            = "Region: Southern",
+  "RegionWestern"             = "Region: Western",
+  "Age"                       = "Age",
+  "GenderFemale"              = "Gender: Female",
+  "util_score:RegionSouthern" = "Utilitarian attitudes $\\times$ Southern",
+  "util_score:RegionWestern"  = "Utilitarian attitudes $\\times$ Western"
+)
+
 comparison_table <- data.frame(
-  Term        = rownames(coef_orig),
-  B_orig      = round(coef_orig[, "Estimate"], 3),
-  SE_orig     = round(coef_orig[, "Std. Error"], 3),
-  p_orig      = round(coef_orig[, "Pr(>|t|)"], 3),
-  B_syn       = round(coef_syn[, "Estimate"], 3),
-  SE_syn      = round(coef_syn[, "Std. Error"], 3),
-  p_syn       = round(coef_syn[, "Pr(>|t|)"], 3),
-  row.names   = NULL
+  Term   = unname(term_labels[rownames(coef_orig)]),
+  B_orig  = printnum(coef_orig[, "Estimate"], digits = 3),
+  SE_orig = printnum(coef_orig[, "Std. Error"], digits = 3),
+  p_orig  = printp(coef_orig[, "Pr(>|t|)"]),
+  B_syn   = printnum(coef_syn[, "Estimate"], digits = 3),
+  SE_syn  = printnum(coef_syn[, "Std. Error"], digits = 3),
+  p_syn   = printp(coef_syn[, "Pr(>|t|)"]),
+  row.names = NULL
 )
 
 apa_table(
   comparison_table,
   caption = "Comparison of regression coefficients from original and synthetic data",
-  col.names = c("Term", "B", "SE", "p", "B", "SE", "p"),
-  note = "Original (left) and synthetic (right) estimates. The model predicts moral acceptability of the trolley dilemma from utilitarian attitudes, world region, their interaction, age, and gender."
+  col.names = c("Term", "$B$", "$SE$", "$p$", "$B$", "$SE$", "$p$"),
+  col_spanners = list("Original" = c(2, 4), "Synthetic" = c(5, 7)),
+  align = c("l", rep("r", 6)),
+  escape = FALSE,
+  note = "The model predicts moral acceptability of the trolley dilemma from utilitarian attitudes, world region, their interaction, age, and gender. Reference groups are Eastern (region) and Male (gender)."
 )
 ```
 
@@ -269,9 +297,16 @@ f <- "figures/jasp_01_install.png"
 if (file.exists(f)) knitr::include_graphics(f)
 ```
 
+If you reopen JASP and do not see the module, click the plus icon again. Scroll down through the list of installed packages on the right hand side, and click the check box to toggle on the modules you would like to see.
+
+```{r fig-jasp-module-list, echo=FALSE, fig.cap="JASP module menu showing installed modules, which can be toggled on and off.", out.width="100%"}
+f <- "figures/jasp_01a_toggle.png"
+if (file.exists(f)) knitr::include_graphics(f)
+```
+
 #### Loading the Data
 
-The same analytic dataset used in the *R* tutorial and loaded into JASP using File \> Open. JASP automatically detects variable types on import; continuous variables will be recognized as scale variables and categorical variables as nominal or ordinal. Variable types can be adjusted by clicking the variable type icon in the column header if JASP's automatic detection does not match the intended measurement level.
+The same analytic dataset used in the *R* tutorial and loaded into JASP using File \> Open. JASP automatically detects variable types on import; continuous variables will be recognized as scale variables and categorical variables as nominal or ordinal. Variable types can be adjusted by clicking the variable type icon in the column header if JASP's automatic detection does not match the intended measurement level. For this tutorial, we exported the reduced dataset with only the five variables mentioned above as `trolley_reduced.csv` included in our repository in the data folder.
 
 ```{r fig-jasp-data, echo=FALSE, fig.cap="The trolley analytic dataset loaded in JASP's spreadsheet view. Continuous variables (trolley\\_1\\_rate, util\\_score, Age) are marked as scale; Region and Gender are marked as nominal. Variable types can be adjusted using the icons in the column headers.", out.width="100%"}
 f <- "figures/jasp_02_data.png"
@@ -314,7 +349,9 @@ if (file.exists(f)) knitr::include_graphics(f)
 
 #### Replicating the Analysis on Synthetic Data
 
-To verify that the synthetic data support the same scientific conclusions as the original, the regression analysis can be run on the synthetic dataset in JASP. The synthetic data are not added to the open data file, so they first need to be saved and opened as a new dataset. In the Save synthetic dataset section, type or browse to a file path (e.g., `synthetic-data.csv`) and press Enter to write the CSV file. Open the saved file in JASP and navigate to Regression \> Linear Regression. Assign `trolley_1_rate` as the dependent variable, `util_score` and `Age` as covariates, and `Region` and `Gender` as factors, then add the `util_score` × `Region` interaction in the Model section. The supplemental files include the exported JASP results (`.html`) so readers can inspect the analysis settings and output.
+To verify that the synthetic data support the same scientific conclusions as the original, the regression analysis can be run on the synthetic dataset in JASP. The synthetic data are not added to the open data file, so they first need to be saved and opened as a new dataset. In the Save synthetic dataset section, type or browse to a file path (e.g., `synthetic-data.csv`) and press Enter to write the CSV file.[^1] Open the saved file in JASP and navigate to Regression \> Linear Regression. Assign `trolley_1_rate` as the dependent variable, `util_score` and `Age` as covariates, and `Region` and `Gender` as factors, then add the `util_score` × `Region` interaction in the Model section. The supplemental files include the exported JASP results (`.html`) so readers can inspect the analysis settings and output.
+
+[^1]: On Windows, we recommend saving to a local folder that is not synced with OneDrive. One of our authors found that when JASP saved to a OneDrive folder, files were written to unexpected locations. After saving, confirm that the CSV file appears where you intended.
 
 ```{r fig-jasp-regression, echo=FALSE, fig.cap="Linear regression analysis conducted on the saved synthetic dataset in JASP. The coefficient estimates are compared with those from the original analysis in Table \\@ref(tab:jasp-model-comparison).", out.width="100%"}
 f <- "figures/jasp_08_regression.png"
@@ -341,12 +378,12 @@ coef_orig <- coef(summary(m_orig))
 jasp_coef <- jasp_coef[match(rownames(coef_orig), jasp_coef$Term), ]
 
 jasp_comparison_table <- data.frame(
-  Term    = rownames(coef_orig),
-  B_orig  = round(coef_orig[, "Estimate"], 3),
-  SE_orig = round(coef_orig[, "Std. Error"], 3),
+  Term    = unname(term_labels[rownames(coef_orig)]),
+  B_orig  = printnum(coef_orig[, "Estimate"], digits = 3),
+  SE_orig = printnum(coef_orig[, "Std. Error"], digits = 3),
   p_orig  = printp(coef_orig[, "Pr(>|t|)"]),
-  B_jasp  = jasp_coef$B_jasp,
-  SE_jasp = jasp_coef$SE_jasp,
+  B_jasp  = printnum(jasp_coef$B_jasp, digits = 3),
+  SE_jasp = printnum(jasp_coef$SE_jasp, digits = 3),
   p_jasp  = jasp_coef$p_text,
   row.names = NULL
 )
@@ -354,12 +391,15 @@ jasp_comparison_table <- data.frame(
 apa_table(
   jasp_comparison_table,
   caption = "Comparison of regression coefficients from original data and jaspSyntheticData synthetic data",
-  col.names = c("Term", "B", "SE", "p", "B", "SE", "p"),
-  note = "Original (left) and JASP synthetic (right) estimates."
+  col.names = c("Term", "$B$", "$SE$", "$p$", "$B$", "$SE$", "$p$"),
+  col_spanners = list("Original" = c(2, 4), "JASP synthetic" = c(5, 7)),
+  align = c("l", rep("r", 6)),
+  escape = FALSE,
+  note = "Reference groups are Eastern (region) and Male (gender)."
 )
 ```
 
-The regression coefficients from the synthetic data should be similar in direction and size to those from the original analysis (see Table \@ref(tab:jasp-model-comparison)). Because the module applies additional processing steps and draws a different synthetic dataset, the estimates will not exactly match the synthetic results from the *R* tutorial. As in the *R* tutorial, the interaction terms differed in the significance decision at $\alpha < .05$, as the interaction between utilitarian attitudes and Western region was significant in the original data but not in the JASP synthetic data. Small differences in precise values are expected, so the comparison should focus on the size and direction of the estimates rather than on whether each one is significant.
+The regression coefficients from the synthetic data should be similar in direction and size to those from the original analysis (see Table \@ref(tab:jasp-model-comparison)). Because the module applies additional processing steps and draws a different synthetic dataset, the estimates will not exactly match the synthetic results from the *R* tutorial. As in the *R* tutorial, not every interaction led to the same significance decision at $\alpha < .05$: the interaction between utilitarian attitudes and Western region was significant in the original data but not in the JASP synthetic data, while the interaction for Southern region was not significant in either. Small differences in precise values are expected, so the comparison should focus on the size and direction of the estimates rather than on whether each one is significant.
 
 #### Practical Guidance for Sharing Synthetic Data
 
