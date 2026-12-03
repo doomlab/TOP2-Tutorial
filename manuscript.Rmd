@@ -435,6 +435,24 @@ Synthetic data are not a universal substitute for original data. As noted in the
 
 Several practical steps improve the long-term value of shared synthetic data. Running a disclosure risk check before release, documenting the synthesis procedure and software version, and depositing versioned updates as the synthesis or underlying data changes all help ensure that a synthetic dataset remains interpretable and trustworthy over time [@R-synthpop]. These steps are lightweight relative to the alternative of withholding data entirely, and they extend naturally to other journals adopting TOP 2025 or comparable transparency frameworks [@toomey2025].
 
+## Declarations
+
+**Funding.** No funding was received for this work.
+
+**Competing interests.** Erin M. Buchanan is the Editor of *Behavior Research Methods* and was not involved in the editorial handling of, or decisions about, this manuscript. Erin M. Buchanan also serves on the JASP Board and the TOP Board and is the author of the `jaspSyntheticData` module described in this article. She was elected to the TOP Board after the 2025 update.
+
+**Ethics approval.** Not required. This article reports secondary analyses of publicly available data.
+
+**Consent to participate.** Not applicable. No new data were collected.
+
+**Consent for publication.** All authors consent to publication.
+
+**Availability of data, materials, and code.** The manuscript source, analysis code, original and synthetic data, JASP files, exported JASP results, and figures are openly available on GitHub (<https://github.com/doomlab/TOP2-Tutorial>) and archived on Zenodo (<https://doi.org/10.5281/zenodo.24803318>) under a CC BY 4.0 license for materials created for this project. The original data come from the Psychological Science Accelerator's Trolley Problem Multilab Replication [@PSA006] and are available at <https://github.com/bencebago/PSA-006-Trolley-problem>. The `jaspSyntheticData` module (version 0.2.0) is archived at <https://doi.org/10.5281/zenodo.23078460>. The tutorial analyses were not preregistered.
+
+**Authors' contributions.** Contributions are listed in the author note.
+
+**Use of generative AI.** Generative AI tools, including Claude (Anthropic), were used to write and debug code for the `jaspSyntheticData` module and for this manuscript, and to reword long sentences. The authors reviewed the output and take responsibility for the content of the article.
+
 \newpage
 
 # References
