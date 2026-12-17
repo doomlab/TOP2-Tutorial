@@ -442,7 +442,7 @@ Several practical steps improve the long-term value of shared synthetic data. Ru
 
 **Funding.** No funding was received for this work.
 
-**Competing interests.** Erin M. Buchanan is the Editor of *Behavior Research Methods* and was not involved in the editorial handling of, or decisions about, this manuscript. Erin M. Buchanan also serves on the JASP Board and the TOP Board and is the author of the `jaspSyntheticData` module described in this article. She was elected to the TOP Board after the 2025 update.
+**Competing interests.** Erin M. Buchanan is a co-Editor of *Behavior Research Methods* and was not involved in the editorial handling of, or decisions about, this manuscript. Erin M. Buchanan also serves on the JASP Board and the TOP Board and is the author of the `jaspSyntheticData` module described in this article. She was elected to the TOP Board after the 2025 update.
 
 **Ethics approval.** Not required. This article reports secondary analyses of publicly available data.
 
