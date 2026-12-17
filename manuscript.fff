@@ -8,7 +8,7 @@
 \begin{figure*}[hbt]
 \ifnextchar[{\eatarg}{}
 
-\includegraphics[width=1\linewidth]{figures/jasp_01_install} \caption{JASP module menu showing the jaspSyntheticData module available for installation. The Modules button (top right) opens the module library where jaspSyntheticData can be found and added to the interface.}\label{fig:fig-jasp-install}
+\includegraphics[width=1\linewidth]{figures/jasp_01_install} \caption{JASP module menu showing the jaspSyntheticData module available for installation. The "+" button (top right) opens the module library, where the Synthetic Data module can be searched for and installed.}\label{fig:fig-jasp-install}
 \end{figure*}
 \begin{figure*}[hbt]
 \ifnextchar[{\eatarg}{}
@@ -18,7 +18,7 @@
 \begin{figure*}[hbt]
 \ifnextchar[{\eatarg}{}
 
-\includegraphics[width=1\linewidth]{figures/jasp_02_data} \caption{The trolley analytic dataset loaded in JASP's spreadsheet view. Continuous variables (trolley\_1\_rate, util\_score, Age) are marked as scale; Region and Gender are marked as nominal. Variable types can be adjusted using the icons in the column headers.}\label{fig:fig-jasp-data}
+\includegraphics[width=1\linewidth]{figures/jasp_02_data} \caption{The trolley analytic dataset loaded in JASP's spreadsheet view. On import, util\_score and Age are marked as scale, Region and Gender as nominal, and trolley\_1\_rate as ordinal. Variable types can be adjusted using the icons in the column headers.}\label{fig:fig-jasp-data}
 \end{figure*}
 \begin{figure*}[hbt]
 \ifnextchar[{\eatarg}{}
@@ -48,7 +48,7 @@
 \begin{figure*}[hbt]
 \ifnextchar[{\eatarg}{}
 
-\includegraphics[width=1\linewidth]{figures/jasp_09_output} \caption{Exporting JASP results as an .html file (File > Export Results). Unlike the .jasp analysis file, the exported results include the output and analysis settings but not the original data.}\label{fig:fig-jasp-output}
+\includegraphics[width=1\linewidth]{figures/jasp_09_output} \caption{Exporting JASP results as an .html file (Results menu > Export Results). Unlike the .jasp analysis file, the exported results include the output but not the original data.}\label{fig:fig-jasp-output}
 \end{figure*}
 \begin{figure*}[hbt]
 \ifnextchar[{\eatarg}{}

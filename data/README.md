@@ -12,8 +12,8 @@ The data come from the Psychological Science Accelerator's Trolley Problem Multi
 |---|---|---|
 | `psa006_trolley.csv` | Full PSA006 data (27,502 rows, 145 columns). Input for the *R* tutorial. | Original |
 | `trolley_reduced.csv` | Reduced version of `psa006_trolley.csv` for analysis: real participants, 3,495 rows, 5 variables. Input for the JASP synthesis. | Original |
-| `jasp_01_synthesis.jasp` | JASP file for the synthesis step. Stores a copy of `trolley_reduced.csv`. | Contains original data |
-| `jasp_01_synthesis.html` | Exported JASP results from the synthesis step. | Results only |
+| `jasp_01_synthesis.jasp` | JASP file for the synthesis step and regression on the original data. Stores a copy of `trolley_reduced.csv`. | Contains original data |
+| `jasp_01_synthesis.html` | Exported JASP results from the synthesis step and regression on the original data. | Results only |
 | `trolley_synthetic_jasp.csv` | Synthetic dataset created in JASP (3,495 rows, 5 variables). | Synthetic |
 | `jasp_02_regression.jasp` | JASP file for the regression on the synthetic data. | Synthetic |
 | `jasp_02_regression.html` | Exported JASP regression results. | Results only |
